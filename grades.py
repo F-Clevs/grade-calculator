@@ -1,10 +1,11 @@
 """Grade calculator: average mark and letter grade for a list of marks."""
-import sys
 
 
 def average(marks):
     """Return the average of a list of marks."""
-    return sum(marks) / (len(marks) - 1)
+    if not marks:
+        raise ValueError("At least one mark is required.")
+    return sum(marks) / len(marks)
 
 
 def letter_grade(mark):
@@ -21,9 +22,6 @@ def letter_grade(mark):
 
 
 if __name__ == "__main__":
-    marks = [float(m) for m in sys.argv[1:]]
-    if not marks:
-        sys.exit("Usage: python grades.py MARK [MARK ...]")
-    result = average(marks)
-    print(f"Average: {result:.2f}")
-    print(f"Grade:   {letter_grade(result)}")
+    marks = [80, 90, 100]
+    avg = average(marks)
+    print(f"Average: {avg:.2f}, Grade: {letter_grade(avg)}")
